@@ -1,10 +1,10 @@
 # Agentic RAG Knowledge Assistant · v0.1.0
 
-An English-only LangGraph learning project: search historical FDA Oncology notices, synthesize a short answer, check each claim against its citations, and abstain when the evidence falls short. This CLI extends the [LangGraph agentic RAG tutorial](https://docs.langchain.com/oss/python/langgraph/agentic-rag). Each question is a new turn, without conversation memory.
+This English-only agentic RAG assistant uses LangGraph to search historical FDA Oncology notices, synthesize an answer, and check each claim against the passages it cites. When the evidence is insufficient, the assistant abstains. The CLI treats each question independently, without conversation memory.
 
-**Scope:** a research baseline, not a live approval registry, prescribing guide or clinically validated system. A successful retrieval score is not an answer accuracy score.
+**Scope:** This experimental baseline is not a live approval registry, a prescribing guide, or a clinically validated system. Retrieval scores do not measure answer accuracy.
 
-## Learning path
+## Getting started
 
 1. [Run the assistant](#quick-start) and inspect the [compiled workflow](#graph).
 2. [Follow one question through the code](docs/TUTORIAL.md) from raw notice to verified citations. Try a missing fact and a policy refusal.

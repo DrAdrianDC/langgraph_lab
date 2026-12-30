@@ -115,7 +115,3 @@ python -m experiments.run --retrieval bm25 dense hybrid rerank
 ```
 
 On 40 answerable questions, passage Recall@4 was 81.25% for dense, 97.5% for hybrid, and 100% for both BM25 and reranked hybrid. Ten negative cases have no target passage. Only three cases were checked end to end in the final smoke run; one produced an answer for semantic judging. No routing comparison has been completed. See the [experiment guide](experiments/README.md) for denominators and limitations.
-
-## Acknowledgments
-
-The initial retrieval, grading, and query rewriting workflow was based on the [LangGraph agentic RAG tutorial](https://docs.langchain.com/oss/python/langgraph/agentic-rag).

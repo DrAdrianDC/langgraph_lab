@@ -1,128 +1,52 @@
-# Architecture Deep Dive
+# Agentic Search Graph: architecture
 
-## System summary
+The [web search agent](../README.md) uses GPT-OSS 120B through `ChatGroq` (`openai/gpt-oss-120b`, `temperature=0`). LangGraph controls the conversation loop. Tavily supplies web results only when the model requests a tool. Streamlit and the CLI share the same graph definition.
 
-This project implements a ReAct-style conversational agent with:
+## Follow a request through the graph
 
-- `ChatGroq` (`llama-3.3-70b-versatile`) as the primary LLM.
-- `TavilySearch` as the web-grounding tool.
-- `LangGraph` to orchestrate the reasoning and tool-calling cycle.
-- `Streamlit` as the chat interface.
+Consider the question *“What changed in the latest LangGraph release?”* The following is an example path, not a recorded model response.
 
-## Graph topology
+1. The caller submits the user message. `AgentState.messages` uses `add_messages` to combine new messages with any existing thread history.
+2. `call_model` selects recent history, prepends a dated system message and calls the model with `tavily_search` bound.
+3. `should_continue` checks the last assistant message. With no `tool_calls`, the graph goes directly to `END`. With tool calls, it routes to `tools`.
+4. `call_tool` processes each request and returns a `ToolMessage` with the matching `tool_call_id`. This lets the model associate each result with the right request.
+5. The `tools` node returns to `llm`. The model sees the results and can answer or request another search. The graph has no separate relevance grader or final claim verifier.
 
-The graph is defined in `src/langgraph_agent.py`. The module exports `workflow` (the `StateGraph`) and `agent` (`workflow.compile()` without a checkpointer). Runtimes that need persistence compile their own instance with `MemorySaver` — see Memory model below.
+See the [graph implementation](../src/langgraph_agent.py) and [diagram](graph.png). The [document assistant](../../agentic_RAG_knowledge_assistant/README.md#graph) uses a different graph with explicit verification and abstention.
 
-Two operational nodes:
+## What triggers a search?
 
-- `llm`: runs `call_model`.
-- `tools`: runs `call_tool`.
+`_build_system_prompt()` fills `_SYSTEM_PROMPT_TEMPLATE` with the current local date. It asks the model to match the user's language, answer stable general questions directly and look up recent events, prices, forecasts or version-specific API details. The prompt requests a sources section when search results are used.
 
-Conditional routing:
+These are model instructions, not routing rules. `should_continue` checks for tool calls, not the subject of the question. In particular, the freshness helpers below run **after** a tool call and inspect the model's query, not the original user message.
 
-- `should_continue` inspects the last message.
-- If there are `tool_calls` -> `tools`.
-- If there are no `tool_calls` -> `END`.
+## Search, dates and fallback behavior
 
-Cycle:
+The model can pass only `query` to the `StructuredTool` named `tavily_search`. The wrapper controls optional parameters such as `topic` and date ranges so the model cannot supply unsupported values. The Tavily client requests up to three results per call.
 
-- `tools -> llm` to continue the ReAct loop until a final answer is produced.
+- **Ordinary query:** `_run_tavily_search` sends the query without a date filter.
+- **Recent query:** `_wants_fresh_results` checks English and Spanish cues. `_enrich_query_for_freshness` resolves relative dates such as “yesterday” and “ayer” using local time. It can append a date and add “final score” to sports searches.
+- **Retries on exceptions:** the wrapper first requests news with explicit start and end dates, then tries `time_range="week"`, then a query without a date filter. An empty result alone does not trigger a retry. The last fallback adds a warning to dictionary responses.
+- **Date filtering:** `_filter_stale_results` removes entries older than the cutoff when other entries remain. Undated entries are retained. If every result is stale, the original list is returned. A result passing through this wrapper is not necessarily current.
 
-## State model
+If Tavily raises an exception and the wrapper has no remaining fallback, it returns a JSON error to the model. `call_tool` separately handles unknown tool names and exceptions that escape tool invocation. It returns an error message for each failed call rather than treating the error as evidence.
 
-`AgentState` contains:
+## Conversation memory and request size
 
-- `messages: list[BaseMessage]` with `add_messages`.
+The module exports `workflow` (the graph definition) and `agent` (compiled without a checkpointer). The caller determines how history survives between turns.
 
-This allows user, assistant, and tool messages to accumulate during a graph run.
+- **Streamlit:** [app.py](../app.py) stores a `MemorySaver`-backed agent and a UUID thread ID in `st.session_state`. Each turn submits only the new message. **New conversation** selects a fresh thread and clears the visible chat; it does not delete previous checkpoints.
+- **CLI:** `__main__` creates its own `MemorySaver` and reuses thread `"1"` for the process. Exiting the program ends that in-memory history.
+- **LangGraph dev / Studio:** [langgraph.json](../langgraph.json) points `my_graph` to the module-level `agent`. The runtime supplies persistence.
 
-## LLM and tool interface design
+`call_model` uses `trim_messages` with `strategy="last"`, `start_on="human"` and approximate token counting. `MAX_HISTORY_TOKENS` defaults to `8000`, with a minimum of `512`. Trimming affects only the history sent on this call. It does not delete stored messages or account for the system prompt and tool definitions, so provider limits can still apply.
 
-Key design choices:
+## Where the links come from
 
-- `temperature=0` is used for stability and lower variance.
-- Tavily is exposed as a `StructuredTool` named `tavily_search`.
-- The tool surface exposed to the LLM is limited to `query` (no `topic`, etc.).
+Streamlit renders the final message with `_last_message_to_text`. If `_assistant_already_included_sources` does not recognize a sources or references heading, the UI can append a fallback list. `_extract_tavily_sources` reads tool result JSON and deduplicates links by URL.
 
-Reason:
+The extractor scans the returned thread history. On a follow-up, it may include a link from an earlier turn. These links show what the agent retrieved, not which passage supports each claim. The CLI prints the model's answer without the Streamlit fallback.
 
-- Groq validates tool arguments strictly.
-- Exposing optional fields can trigger 400 errors if the model emits invalid values.
+## How to verify the behavior
 
-## Prompt policy
-
-The `SYSTEM_PROMPT` defines operational behavior:
-
-- Answer the latest user question directly.
-- Match the user's language.
-- Search when uncertain or when facts are time-sensitive (news, weather, scores, prices).
-- For specific entities (frameworks, APIs, tools, companies), prefer web verification.
-- If Tavily returns results, do not claim "nothing was found."
-- When using search, end with a sources section.
-
-## Context-window control
-
-In `call_model`, history is trimmed with `trim_messages`:
-
-- `strategy="last"`
-- `token_counter="approximate"`
-- `start_on="human"`
-- configurable limit via `MAX_HISTORY_TOKENS` (default `8000`)
-
-Goal:
-
-- Reduce risk of Groq token-limit errors (413 / rate-limit failures).
-- Keep recent context relevant without overloading requests.
-
-## Tool execution and error handling
-
-`call_tool` executes each tool call and returns `ToolMessage`.
-
-Safety behavior:
-
-- If the tool name does not match `tavily_search`, it returns `Unknown tool`.
-- If invocation fails (network/API), it returns `SEARCH_TOOL_FAILURE_MESSAGE` so the LLM can provide an explanatory fallback.
-
-## Memory model
-
-Persistence is handled at the caller level, not in the module-level `agent`:
-
-- **Streamlit** (`app.py`): on first load, `workflow.compile(checkpointer=MemorySaver())` is called and stored in `st.session_state["agent"]`. Each turn sends only the new user message; the checkpointer accumulates history. `trim_messages` in `call_model` keeps the window sent to the LLM bounded.
-- **CLI**: `__main__` compiles its own `MemorySaver`-backed agent; history persists across the `while` loop.
-- **LangGraph dev / Studio**: reads the module-level `agent` (no checkpointer); the platform injects its own persistence layer.
-
-## Streamlit integration details
-
-In `app.py`:
-
-- `st.session_state.messages` drives UI rendering only.
-- `st.session_state.agent` holds the `MemorySaver`-backed compiled graph.
-- Each turn calls `agent.invoke({"messages": [("user", prompt)]}, config=config)`.
-- The final answer is extracted with `_last_message_to_text(...)`.
-
-Sources:
-
-- `_extract_tavily_sources(...)` parses `ToolMessage` JSON and deduplicates by URL.
-- `_assistant_already_included_sources(...)` avoids duplicate source blocks when the model already included one.
-
-## Visualization helper
-
-`visualize_graph.py` can:
-
-- generate `docs/graph.png` via `draw_mermaid_png()`
-- fall back to `draw_mermaid()` if rendering dependencies are missing
-
-The script creates the target directory automatically.
-
-## Operational notes
-
-- `.env` must remain out of version control.
-- For sharing the project, use `.env.example`.
-- If UI history grows too large, you can cap `st.session_state.messages`.
-
-## Future improvements
-
-- unit tests for source parsing and graph routing
-- UI-level history cap (in addition to backend trimming)
-- observability (per-node latency, traces, estimated per-turn cost)
-- Docker container for reproducible setup
+Run the [test commands](../README.md#tests-and-diagram-export). [Agent tests](../tests/test_agent.py) exercise the direct path, tool loop, memory and date helpers. [UI tests](../tests/test_app.py) cover thread isolation, answer formatting and source extraction. The tests use mocked clients, so a passing suite does not verify current web results or model decisions.

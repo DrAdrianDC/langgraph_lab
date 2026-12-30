@@ -31,7 +31,9 @@ class AgentState(TypedDict):
 # ==========================================
 
 # Llama 3.3 70B via Groq: solid default for tool calling.
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+
+#llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0) 
 
 # Full Tavily client (topic/time_range/etc.); Groq validates tool args strictly and
 # models sometimes emit invalid `topic` values (e.g. "sports"). Expose only `query` to the LLM.

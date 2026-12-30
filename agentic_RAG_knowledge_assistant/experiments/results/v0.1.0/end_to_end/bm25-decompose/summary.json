@@ -1,0 +1,228 @@
+{
+  "all": {
+    "abstention_accuracy": {
+      "mean": 1,
+      "n": 3
+    },
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "answers_reference": {
+      "mean": 1,
+      "n": 1
+    },
+    "calls_without_usage": {
+      "mean": 0.3333333333333333,
+      "n": 3
+    },
+    "citation_coverage": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "citation_precision": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 3
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "input_tokens": {
+      "mean": 896.5,
+      "n": 2
+    },
+    "judge_calls_without_usage": {
+      "mean": 0,
+      "n": 1
+    },
+    "judge_estimated_usd": {
+      "mean": 0.0,
+      "n": 1
+    },
+    "judge_input_tokens": {
+      "mean": 1309,
+      "n": 1
+    },
+    "judge_latency_ms": {
+      "mean": 865.489,
+      "n": 1
+    },
+    "judge_llm_calls": {
+      "mean": 1,
+      "n": 1
+    },
+    "judge_output_tokens": {
+      "mean": 93,
+      "n": 1
+    },
+    "last_recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "latency_ms": {
+      "mean": 2077.997,
+      "n": 3
+    },
+    "llm_calls": {
+      "mean": 2.6666666666666665,
+      "n": 3
+    },
+    "output_tokens": {
+      "mean": 108,
+      "n": 2
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "retrieval_rounds": {
+      "mean": 0.6666666666666666,
+      "n": 3
+    },
+    "searches": {
+      "mean": 1,
+      "n": 3
+    }
+  },
+  "multi_document": {
+    "abstention_accuracy": {
+      "mean": 1,
+      "n": 1
+    },
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "answers_reference": {
+      "mean": 1,
+      "n": 1
+    },
+    "calls_without_usage": {
+      "mean": 1,
+      "n": 1
+    },
+    "citation_coverage": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "citation_precision": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 1
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "judge_calls_without_usage": {
+      "mean": 0,
+      "n": 1
+    },
+    "judge_estimated_usd": {
+      "mean": 0.0,
+      "n": 1
+    },
+    "judge_input_tokens": {
+      "mean": 1309,
+      "n": 1
+    },
+    "judge_latency_ms": {
+      "mean": 865.489,
+      "n": 1
+    },
+    "judge_llm_calls": {
+      "mean": 1,
+      "n": 1
+    },
+    "judge_output_tokens": {
+      "mean": 93,
+      "n": 1
+    },
+    "last_recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "latency_ms": {
+      "mean": 3064.476,
+      "n": 1
+    },
+    "llm_calls": {
+      "mean": 5,
+      "n": 1
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 1
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 1
+    },
+    "searches": {
+      "mean": 2,
+      "n": 1
+    }
+  },
+  "unanswerable": {
+    "abstention_accuracy": {
+      "mean": 1,
+      "n": 2
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 2
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 2
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "input_tokens": {
+      "mean": 896.5,
+      "n": 2
+    },
+    "latency_ms": {
+      "mean": 1584.7575,
+      "n": 2
+    },
+    "llm_calls": {
+      "mean": 1.5,
+      "n": 2
+    },
+    "output_tokens": {
+      "mean": 108,
+      "n": 2
+    },
+    "retrieval_rounds": {
+      "mean": 0.5,
+      "n": 2
+    },
+    "searches": {
+      "mean": 0.5,
+      "n": 2
+    }
+  }
+}

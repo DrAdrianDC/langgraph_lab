@@ -1,0 +1,340 @@
+{
+  "all": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 40
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 50
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 40
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 50
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 50
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 50
+    },
+    "latency_ms": {
+      "mean": 385.11094,
+      "n": 50
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 50
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 50
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 40
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 50
+    },
+    "searches": {
+      "mean": 1,
+      "n": 50
+    }
+  },
+  "factual": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 12
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 12
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 12
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 12
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 12
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 12
+    },
+    "latency_ms": {
+      "mean": 494.7675,
+      "n": 12
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 12
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 12
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 12
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 12
+    },
+    "searches": {
+      "mean": 1,
+      "n": 12
+    }
+  },
+  "multi_document": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 6
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 6
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 6
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 6
+    },
+    "latency_ms": {
+      "mean": 324.60066666666665,
+      "n": 6
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 6
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 6
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 6
+    },
+    "searches": {
+      "mean": 1,
+      "n": 6
+    }
+  },
+  "multi_indication": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 6
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 6
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 6
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 6
+    },
+    "latency_ms": {
+      "mean": 324.327,
+      "n": 6
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 6
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 6
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 6
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 6
+    },
+    "searches": {
+      "mean": 1,
+      "n": 6
+    }
+  },
+  "temporal": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 8
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 8
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 8
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 8
+    },
+    "latency_ms": {
+      "mean": 502.28025,
+      "n": 8
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 8
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 8
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 8
+    },
+    "searches": {
+      "mean": 1,
+      "n": 8
+    }
+  },
+  "unanswerable": {
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 10
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 10
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 10
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 10
+    },
+    "latency_ms": {
+      "mean": 290.8984,
+      "n": 10
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 10
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 10
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 10
+    },
+    "searches": {
+      "mean": 1,
+      "n": 10
+    }
+  },
+  "withdrawn": {
+    "all_evidence_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "calls_without_usage": {
+      "mean": 0,
+      "n": 8
+    },
+    "document_recall_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "error_rate": {
+      "mean": 0,
+      "n": 8
+    },
+    "estimated_usd": {
+      "mean": 0.0,
+      "n": 8
+    },
+    "input_tokens": {
+      "mean": 0,
+      "n": 8
+    },
+    "latency_ms": {
+      "mean": 312.193125,
+      "n": 8
+    },
+    "llm_calls": {
+      "mean": 0,
+      "n": 8
+    },
+    "output_tokens": {
+      "mean": 0,
+      "n": 8
+    },
+    "recall_at_4": {
+      "mean": 1.0,
+      "n": 8
+    },
+    "retrieval_rounds": {
+      "mean": 1,
+      "n": 8
+    },
+    "searches": {
+      "mean": 1,
+      "n": 8
+    }
+  }
+}

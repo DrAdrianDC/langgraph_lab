@@ -4,8 +4,6 @@
 
 A conversational web search agent built with LangGraph. GPT-OSS 120B (`openai/gpt-oss-120b`) runs on Groq and decides whether to answer directly or call Tavily. Use the Streamlit chat or the CLI to ask questions in English or Spanish and follow up within the same session.
 
-For questions about a fixed collection of documents with claim-level citation checks, see the [Agentic RAG Knowledge Assistant](../agentic_RAG_knowledge_assistant/README.md).
-
 ## Quick start
 
 From the [repository root](../README.md), enter this project and create a separate environment. These commands use Python 3.11, the version used by the [test workflow](../.github/workflows/test.yml), and a POSIX shell.

@@ -30,10 +30,7 @@ class AgentState(TypedDict):
 # 2. MODEL AND TOOLS
 # ==========================================
 
-# Llama 3.3 70B via Groq: solid default for tool calling.
-
-#llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
-llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0) 
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 # Full Tavily client (topic/time_range/etc.); Groq validates tool args strictly and
 # models sometimes emit invalid `topic` values (e.g. "sports"). Expose only `query` to the LLM.
@@ -315,9 +312,7 @@ MAX_HISTORY_TOKENS = _parse_max_history_tokens()
 # ==========================================
 
 def call_model(state: AgentState):
-    """LLM node: Groq (Llama 3.3) with bound tools.
-    Reads history and either replies or requests tool calls.
-    """
+    """Send recent history to Groq for a direct reply or a Tavily tool call."""
     history = trim_messages(
         list(state["messages"]),
         max_tokens=MAX_HISTORY_TOKENS,
@@ -412,7 +407,7 @@ if __name__ == "__main__":
     # without triggering the "custom checkpointer" rejection.
     _cli_agent = workflow.compile(checkpointer=MemorySaver())
 
-    print("ReAct agent (Groq - Llama 3.3 + Tavily) ready.")
+    print(f"ReAct agent (Groq - {llm.model_name} + Tavily) ready.")
 
     # thread_id ties all turns of this CLI session to the same checkpointer slot,
     # so the agent accumulates history across the while-loop iterations.

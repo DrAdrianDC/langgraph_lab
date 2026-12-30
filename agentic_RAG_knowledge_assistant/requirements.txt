@@ -1,0 +1,15 @@
+langgraph
+langsmith>=0.4,<1
+langchain
+langchain-groq
+langchain-huggingface
+langchain-text-splitters
+sentence-transformers>=3.0,<4
+transformers>=4.46,<5
+torch==2.2.2
+numpy<2
+beautifulsoup4
+requests
+pydantic
+python-dotenv
+pytest

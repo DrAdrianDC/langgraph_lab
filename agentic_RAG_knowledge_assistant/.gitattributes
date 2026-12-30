@@ -1,0 +1,2 @@
+# The benchmark and archived rows are verified byte-for-byte across checkouts.
+experiments/**/*.jsonl text eol=lf

@@ -1,0 +1,23 @@
+{
+  "revision": "0d830a026df6705fd3e3ae1a15924a027d15acda",
+  "dataset_sha256": "a9f72bb661d1b0ff6259795964ad820cf92082eaa0feaf159d3164382cf58c95",
+  "retrieval": "dense",
+  "routing": null,
+  "candidate_k": 4,
+  "reranker": null,
+  "strategy": "recursive",
+  "chunk_size": 200,
+  "overlap": 40,
+  "chunks": 1455,
+  "setup_seconds": 156.519,
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "tokenizer": "sentence-transformers/all-MiniLM-L6-v2",
+  "model": null,
+  "judge": false,
+  "input_usd_per_million": 0.0,
+  "output_usd_per_million": 0.0,
+  "k": 4,
+  "requested": 50,
+  "run_id": "8dddb9175ab1c9951d2c20f59e46b29144ce13548717556186a4975f7976036a",
+  "archive_version": "v0.1.0"
+}
